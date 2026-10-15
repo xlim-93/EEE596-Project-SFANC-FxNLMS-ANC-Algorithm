@@ -3,6 +3,7 @@ import torch
 import torchaudio
 import torchaudio.transforms as T
 import matplotlib.pyplot as plt
+from torchcodec.decoders import AudioDecoder
 
 #--------------------------------------------------------------
 # untion: print_stats()
@@ -87,7 +88,20 @@ def resample_wav(waveform, sample_rate, resample_rate):
 #--------------------------------------------------------------
 def loading_real_wave_noise(folde_name, sound_name):
     SAMPLE_WAV_SPEECH_PATH = os.path.join(folde_name, sound_name)
-    waveform, sample_rate = torchaudio.load(SAMPLE_WAV_SPEECH_PATH)
+    print(f"folde_name type: {type(folde_name)}, value: {folde_name}")
+    print(f"sound_name type: {type(sound_name)}, value: {sound_name}")
+    print(f"Resulting path type: {type(SAMPLE_WAV_SPEECH_PATH)}, value: {SAMPLE_WAV_SPEECH_PATH}")
+    decoder = AudioDecoder(SAMPLE_WAV_SPEECH_PATH)
+
+    # 2. Extract metadata
+    sample_rate = decoder.metadata.sample_rate
+
+    # 3. Retrieve all samples as a float32 tensor (defaults to channels-last: [time, channels])
+    waveform_channels_last = decoder.get_all_samples()
+
+    waveform = waveform_channels_last.data
+
+    #waveform, sample_rate = torchcodec.load(SAMPLE_WAV_SPEECH_PATH)
     resample_rate = 16000
     waveform = resample_wav(waveform, sample_rate, resample_rate)
     return waveform, resample_rate

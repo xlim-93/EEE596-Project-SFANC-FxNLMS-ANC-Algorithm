@@ -100,8 +100,8 @@ class Control_filter_Index_predictor():
 def Control_filter_selection(fs=16000, Primary_noise=None):
     
     # pretrained CNN model path
-    MODEL_PTH = 'Trained models/M6_res.pth'
-    device = torch.device('cuda')
+    MODEL_PTH = 'Trained models/model.pth'
+    device = torch.device('cpu')
     
     # Construct control_filter_ID_pridector based on the pretrained cnn model
     Pre_trained_control_filter_ID_pridector = Control_filter_Index_predictor(MODEL_PATH=MODEL_PTH, device=device, fs=fs)

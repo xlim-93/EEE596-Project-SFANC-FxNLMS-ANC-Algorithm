@@ -14,8 +14,8 @@ def loading_paths(folder="Duct_path", Pri_path_file_name = "Primary Path.csv", S
     return Pri_path, Secon_path
 
 # Pz1.mat saves the primary path, Sz.mat saves the Secondary Path
-def loading_paths_from_MAT(folder, subfolder, Pri_path_file_name, Sec_path_file_name):
-    Primay_path_file, Secondary_path_file = os.path.join(folder, subfolder, Pri_path_file_name), os.path.join(folder,subfolder, Sec_path_file_name)
+def loading_paths_from_MAT(folder, Pri_path_file_name, Sec_path_file_name):
+    Primay_path_file, Secondary_path_file = os.path.join(folder, Pri_path_file_name), os.path.join(folder, Sec_path_file_name)
     Pri_dfs, Secon_dfs = sio.loadmat(Primay_path_file), sio.loadmat(Secondary_path_file)
     Pri_path, Secon_path = Pri_dfs['Pz1'].squeeze(), Secon_dfs['S'].squeeze()
     return Pri_path, Secon_path
