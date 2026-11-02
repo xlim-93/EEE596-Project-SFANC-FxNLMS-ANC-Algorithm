@@ -11,7 +11,7 @@ import scipy.io as sio
 class FxNLMS():
     
     def __init__(self, Len, Ws):
-        self.Wc = torch.tensor(Ws, requires_grad=True) # Ws: initial coefficients determined by SFANC
+        self.Wc = torch.tensor(Ws, requires_grad=True, dtype=torch.float) # Ws: initial coefficients determined by SFANC
         self.Xd = torch.zeros(1, Len, dtype=torch.float)
     
     def feedforward(self,Xf):
@@ -37,6 +37,7 @@ class SFANC_FxNLMS():
         self.Wc = self.Load_Pretrained_filters_to_tensor(MAT_FILE) # torch.Size([15, 1024])
         Len = self.Wc.shape[1]
         self.fs = fs
+        #self.Current_Filter = torch.zeros(1, Len, requires_grad=True, dtype=torch.float)
         self.Current_Filter = torch.zeros(1, Len, dtype=torch.float)
     
     def noise_cancellation(self, Dis, Fx, filter_index, Stepsize):
@@ -59,6 +60,8 @@ class SFANC_FxNLMS():
                 if self.Current_Filter[0].equal(self.Wc[filter_index[j]]) == False: 
                     # if prediction index is changed, change initial weights of FxNLMS
                     print('change the initial weights of FxNLMS')
+                    if j > 0:
+                        self.Wc[filter_index[j-1]] = model.Wc.squeeze(0)
                     self.Current_Filter = self.Wc[filter_index[j]].unsqueeze(0) # torch.Size([1, 1024])
                     model = FxNLMS(Len=1024, Ws=self.Current_Filter)
                     optimizer = optim.SGD([model.Wc], lr=Stepsize) # Stepsize is learning_rate

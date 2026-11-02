@@ -109,6 +109,21 @@ def Disturbance_generation_from_real_noise(fs, Repet, wave_form, Pri_path, Sec_p
     
     return torch.from_numpy(Dir).type(torch.float), torch.from_numpy(Fx).type(torch.float), torch.from_numpy(wavec).type(torch.float)
 
+def Disturbance_generation_from_rand_noise(fs, Repet, wave_form, Pri_path, Sec_path):
+    wavec = wave_form
+    for ii in range(Repet):
+        wavec = np.concatenate((wavec,wave),axis=0) # add the length of the wave_form through repetition
+    pass
+
+    # Construting the desired signal
+    Dir, Fx = signal.lfilter(Pri_path, 1, wavec), signal.lfilter(Sec_path, 1, wavec)
+    
+    N = len(Dir)
+    N_z = N//fs
+    Dir, Fx = Dir[0:N_z*fs], Fx[0:N_z*fs]
+    
+    return torch.from_numpy(Dir).type(torch.float), torch.from_numpy(Fx).type(torch.float), torch.from_numpy(wavec).type(torch.float)
+
 #-------------------------------------------------------------
 # Function: Varied_distrubance_reference_generation_from_Fvector()
 # Discription : Generating the distubrane and reference signal from the defined parameters

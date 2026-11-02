@@ -1,0 +1,16 @@
+numpy
+black
+scipy
+matplotlib
+ipython
+ipykernel
+isort
+jupyterlab
+notebook
+torch
+torchaudio
+torch
+pandas
+openpyxl
+progressbar
+torchcodec
